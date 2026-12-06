@@ -24,6 +24,7 @@ Status: all 11 tools implemented (2026-12-06), checked in headless Edge on the p
 ## Invariants / gotchas
 
 - qpdf-wasm (`@neslinesli93/qpdf-wasm` 0.3.1, ISC, qpdf 12.2) prints through `console.log/error` bound **when the module is created**: patch console before calling the factory, restore after. New instance per run. Exit codes: 0 ok, 2 error, 3 warnings (output usable). `--is-encrypted`: 0 = encrypted and opens (restrictions only); a file that needs a password fails with "invalid password" (that is how `inspect` tells `user` from `none`).
+- Under Node/Bun the emscripten runtime sets `process.exitCode` to qpdf's status: `runQpdf` restores it (to 0 when unset, Bun ignores `undefined`), or `bun test` exits 2 with every test passing and CI fails. Check `echo $?`, not only the pass count.
 - qpdf-wasm is CommonJS: `optimizeDeps.include` in `vite.config.ts` for the dev Worker. The build warns that `fs`/`path`/`crypto` are externalized (Node branch only; harmless).
 - The worker must not use `/// <reference lib="webworker" />` (conflicts with the DOM lib in svelte-check): it types `self` by hand.
 - FlateDecode is zlib, not raw deflate (`zlibSync`/`unzlibSync`); `compress.ts` falls back to raw inflate for broken writers.

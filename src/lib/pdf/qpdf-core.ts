@@ -14,6 +14,10 @@ export async function runQpdf(factory: QpdfFactory, wasmUrl: string, args: strin
 	const out: string[] = [];
 	const err: string[] = [];
 	const { log, error, warn } = console;
+	// Under Node/Bun the emscripten runtime sets process.exitCode to qpdf's status (2 on expected errors such as
+	// "not encrypted"), which would fail the test run: keep the previous value.
+	const proc = (globalThis as { process?: { exitCode?: number | string } }).process;
+	const prevExit = proc?.exitCode;
 	// Patched before the module is created: it binds console.log/error when it starts.
 	console.log = (...a: unknown[]) => void out.push(a.join(' '));
 	console.error = console.warn = (...a: unknown[]) => void err.push(a.join(' '));
@@ -29,6 +33,8 @@ export async function runQpdf(factory: QpdfFactory, wasmUrl: string, args: strin
 		code = status;
 	} finally {
 		Object.assign(console, { log, error, warn });
+		// Bun ignores `exitCode = undefined`: restore 0 when nothing was set before.
+		if (proc) proc.exitCode = prevExit ?? 0;
 	}
 	let output: Uint8Array | null = null;
 	if (q && args.includes('@out') && (code === 0 || code === 3)) {
