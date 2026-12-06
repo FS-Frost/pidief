@@ -1,0 +1,306 @@
+// Textos de la interfaz en español. Misma forma que en.ts (Dict).
+import type { Dict } from './en.ts';
+
+const es: Dict = {
+	app: {
+		name: 'Pidief',
+		tagline: 'Herramientas PDF gratuitas que funcionan en tu navegador. Tus archivos nunca salen de tu dispositivo.'
+	},
+	nav: { tools: 'Herramientas', about: 'Acerca de', home: 'Inicio' },
+	common: {
+		close: 'Cerrar',
+		cancel: 'Cancelar',
+		ok: 'Aceptar',
+		retry: 'Reintentar',
+		remove: 'Quitar',
+		download: 'Descargar',
+		startOver: 'Empezar de nuevo',
+		processing: 'Procesando…',
+		page: 'Página',
+		pages: (n) => (n === 1 ? '1 página' : `${n} páginas`),
+		pageOf: (i, n) => `Página ${i} de ${n}`,
+		prev: 'Anterior',
+		next: 'Siguiente',
+		moveUp: 'Subir',
+		moveDown: 'Bajar',
+		allPages: 'Todas las páginas',
+		pageRange: 'Páginas',
+		rangeHint: 'p. ej. 1-3, 5, 8-',
+		selectAll: 'Seleccionar todas',
+		selectNone: 'Quitar selección',
+		yes: 'Sí',
+		no: 'No',
+		show: 'Mostrar',
+		hide: 'Ocultar',
+		error: 'Algo salió mal'
+	},
+	lang: { label: 'Idioma', switchTo: 'Switch to English', short: 'EN' },
+	settings: {
+		themeLight: 'claro',
+		themeDark: 'oscuro',
+		themeSystem: 'del sistema',
+		themeToggle: (cur, next) => `Tema: ${cur} (cambiar a ${next})`
+	},
+	net: {
+		offline: 'Estás sin conexión',
+		offlineDetail: 'Las herramientas siguen funcionando: todo corre en tu dispositivo.',
+		online: 'Conexión recuperada'
+	},
+	update: {
+		available: 'Hay una versión nueva de Pidief',
+		action: 'Actualizar',
+		updating: 'Actualizando…',
+		updatingDetail: 'La página se recargará.',
+		publishing: 'La versión nueva todavía se está publicando',
+		publishingDetail: 'Vuelve a intentarlo en un minuto.',
+		offline: 'No se pudo actualizar: estás sin conexión',
+		failed: (v) => `No se pudo cargar la versión ${v}`,
+		failedDetail: 'Recargar sin la caché suele resolverlo.',
+		force: 'Forzar recarga',
+		done: (v) => `Pidief se actualizó (${v})`,
+		publishedAgo: (s) => `Publicada ${s}`
+	},
+	time: { justNow: 'recién' },
+	home: {
+		title: 'Todas las herramientas PDF que necesitas, en tu navegador',
+		subtitle: 'Une, separa, comprime, convierte, firma y protege PDF. No se sube nada: tus archivos se procesan en tu propio dispositivo, incluso sin conexión.',
+		private: 'Privado: los archivos no salen de tu dispositivo',
+		offline: 'Funciona sin conexión',
+		free: 'Gratis, sin registro'
+	},
+	categories: { organize: 'Organizar', optimize: 'Optimizar', convert: 'Convertir', edit: 'Editar', security: 'Seguridad' },
+	tools: {
+		merge: { name: 'Unir PDF', desc: 'Combina varios PDF en uno, en el orden que quieras.', action: 'Unir PDF' },
+		split: { name: 'Separar PDF', desc: 'Separa un PDF por rangos, en páginas sueltas o extrae las páginas que elijas.', action: 'Separar PDF' },
+		rotate: { name: 'Rotar PDF', desc: 'Gira todas las páginas o solo algunas.', action: 'Aplicar giro' },
+		compress: { name: 'Comprimir PDF', desc: 'Reduce el tamaño de un PDF optimizando sus imágenes.', action: 'Comprimir PDF' },
+		pdfToWord: { name: 'PDF a Word', desc: 'Convierte un PDF en un documento de Word (.docx) editable.', action: 'Convertir a Word' },
+		pdfToImages: { name: 'PDF a imágenes', desc: 'Guarda cada página como imagen PNG o JPG.', action: 'Convertir a imágenes' },
+		imagesToPdf: { name: 'Imágenes a PDF', desc: 'Convierte imágenes JPG, PNG o WebP en un PDF.', action: 'Crear PDF' },
+		sign: { name: 'Firmar PDF', desc: 'Dibuja, escribe o sube tu firma y colócala en las páginas.', action: 'Firmar PDF' },
+		watermark: { name: 'Marca de agua', desc: 'Estampa un texto o una imagen sobre las páginas.', action: 'Agregar marca de agua' },
+		unlock: { name: 'Desbloquear PDF', desc: 'Quita la contraseña y las restricciones de un PDF.', action: 'Desbloquear PDF' },
+		protect: { name: 'Proteger PDF', desc: 'Agrega una contraseña y elige qué pueden hacer otros con el PDF.', action: 'Proteger PDF' }
+	},
+	drop: {
+		pdfs: 'Suelta aquí los archivos PDF',
+		pdf: 'Suelta aquí un archivo PDF',
+		images: 'Suelta aquí las imágenes',
+		or: 'o',
+		choosePdfs: 'Elegir archivos PDF',
+		choosePdf: 'Elegir un archivo PDF',
+		chooseImages: 'Elegir imágenes',
+		addMore: 'Agregar más archivos',
+		private: 'Tus archivos se procesan en este dispositivo y nunca se suben.',
+		release: 'Suelta para agregar'
+	},
+	errors: {
+		notPdf: (name) => `${name} no es un archivo PDF`,
+		encrypted: (name) => `${name} está protegido con contraseña`,
+		encryptedDetail: 'Desbloquéalo primero y luego usa esta herramienta.',
+		goUnlock: 'Desbloquear PDF',
+		invalid: (name) => `No se pudo leer ${name}. Puede que el archivo esté dañado.`,
+		image: (name) => `${name} no es una imagen compatible (JPG, PNG o WebP)`,
+		tooBig: (name) => `${name} es muy grande: el navegador podría quedarse sin memoria`,
+		failed: 'No se pudo procesar el archivo',
+		oneFile: 'Esta herramienta trabaja con un PDF a la vez: se usó el primero.'
+	},
+	ranges: {
+		empty: 'Escribe al menos una página o un rango',
+		syntax: (p) => `"${p}" no es una página ni un rango`,
+		outOfRange: (p, max) => `"${p}" está fuera del documento (1–${max})`,
+		reversed: (p) => `"${p}" va hacia atrás`
+	},
+	result: {
+		ready: 'Tu archivo está listo',
+		readyMany: (n) => `${n} archivos listos (en un .zip)`,
+		again: 'Descargar de nuevo',
+		edit: 'Cambiar opciones'
+	},
+	files: {
+		merged: 'unido',
+		split: 'separado',
+		page: 'pagina',
+		rotated: 'rotado',
+		compressed: 'comprimido',
+		images: 'imagenes',
+		signed: 'firmado',
+		watermarked: 'marca-de-agua',
+		unlocked: 'desbloqueado',
+		protected: 'protegido',
+		fromImages: 'imagenes'
+	},
+	merge: {
+		hint: 'Arrastra los archivos (o usa las flechas) para definir el orden.',
+		pagesOf: (n) => `de ${n}`,
+		needTwo: 'Agrega al menos dos PDF (o elige páginas de uno).'
+	},
+	split: {
+		mode: 'Modo',
+		ranges: 'Rangos',
+		rangesHelp: 'Un PDF por rango. Ejemplo: 1-3, 4-6, 7-',
+		each: 'Cada página',
+		eachHelp: (n) => `${n} PDF, uno por página.`,
+		extract: 'Elegir páginas',
+		extractHelp: 'Haz clic en las páginas que quieres. Se juntan en un PDF, en orden.',
+		selected: (n) => (n === 1 ? '1 página seleccionada' : `${n} páginas seleccionadas`),
+		noneSelected: 'Selecciona al menos una página'
+	},
+	rotate: {
+		left: 'Girar a la izquierda',
+		right: 'Girar a la derecha',
+		allLeft: 'Todas a la izquierda',
+		allRight: 'Todas a la derecha',
+		reset: 'Restablecer',
+		hint: 'Gira todas las páginas con los botones, o una sola con sus propios botones.',
+		nothing: 'Todavía no giraste ninguna página'
+	},
+	compress: {
+		level: 'Compresión',
+		low: 'Ligera',
+		lowHelp: 'Mejor calidad, menos reducción.',
+		medium: 'Recomendada',
+		mediumHelp: 'Buena calidad y buen tamaño.',
+		high: 'Fuerte',
+		highHelp: 'El archivo más pequeño. Las páginas se convierten en imágenes: el texto ya no se puede seleccionar ni buscar.',
+		result: (before, after, pct) => `${before} → ${after} (−${pct} %)`,
+		unchanged: 'Este PDF ya está optimizado: comprimirlo no lo achicó, así que se mantiene el original.',
+		unchangedHint: 'Prueba "Fuerte" si el PDF son sobre todo páginas escaneadas.',
+		images: (n, r) => `${r} de ${n} imágenes optimizadas`,
+		progress: (i, n) => `Optimizando imagen ${i} de ${n}…`,
+		pageProgress: (i, n) => `Página ${i} de ${n}…`
+	},
+	toWord: {
+		note: 'Se conservan el texto, los títulos y las imágenes; no el diseño exacto ni las tablas. Los PDF escaneados no tienen texto que extraer (sin OCR).',
+		noText: 'No se encontró texto: este PDF parece escaneado. El Word solo tiene sus imágenes.',
+		progress: (i, n) => `Leyendo página ${i} de ${n}…`
+	},
+	toImages: {
+		format: 'Formato',
+		quality: 'Calidad JPG',
+		resolution: 'Resolución',
+		dpi: (n) => `${n} DPI`,
+		screen: 'pantalla',
+		standard: 'estándar',
+		print: 'impresión',
+		progress: (i, n) => `Dibujando página ${i} de ${n}…`
+	},
+	fromImages: {
+		hint: 'Arrastra las imágenes (o usa las flechas) para definir el orden de las páginas.',
+		pageSize: 'Tamaño de página',
+		a4: 'A4',
+		letter: 'Carta',
+		fit: 'Igual a la imagen',
+		orientation: 'Orientación',
+		auto: 'Automática',
+		portrait: 'Vertical',
+		landscape: 'Horizontal',
+		margin: 'Margen',
+		none: 'Sin margen',
+		small: 'Pequeño',
+		big: 'Grande'
+	},
+	sign: {
+		create: 'Crear firma',
+		change: 'Cambiar firma',
+		title: 'Tu firma',
+		draw: 'Dibujar',
+		type: 'Escribir',
+		upload: 'Subir imagen',
+		drawHint: 'Firma con el mouse, el dedo o un lápiz.',
+		clear: 'Borrar',
+		name: 'Tu nombre',
+		uploadHint: 'Un PNG con fondo transparente se ve mejor.',
+		use: 'Usar esta firma',
+		addHere: 'Agregar en esta página',
+		placeHint: 'Arrastra la firma para moverla y su esquina para cambiar el tamaño.',
+		placed: (n) => (n === 1 ? '1 firma colocada' : `${n} firmas colocadas`),
+		nonePlaced: 'Coloca la firma en al menos una página',
+		removeOne: 'Quitar esta firma',
+		visualNote: 'Es una firma visual (una imagen), no una firma digital con certificado.'
+	},
+	watermark: {
+		kind: 'Tipo',
+		text: 'Texto',
+		image: 'Imagen',
+		textValue: 'Texto',
+		defaultText: 'CONFIDENCIAL',
+		size: 'Tamaño',
+		color: 'Color',
+		bold: 'Negrita',
+		chooseImage: 'Elegir imagen',
+		imageSize: 'Tamaño',
+		opacity: 'Opacidad',
+		angle: 'Ángulo',
+		position: 'Posición',
+		tile: 'Repetir en toda la página',
+		pages: 'Páginas',
+		preview: 'Vista previa (primera página)',
+		lost: (chars) => `Estos caracteres no se pueden dibujar con la fuente estándar y se cambiaron por "?": ${chars}`,
+		needImage: 'Elige una imagen para la marca de agua',
+		needText: 'Escribe el texto de la marca de agua',
+		positions: {
+			tl: 'Arriba a la izquierda',
+			tc: 'Arriba al centro',
+			tr: 'Arriba a la derecha',
+			ml: 'Al medio a la izquierda',
+			mc: 'Centro',
+			mr: 'Al medio a la derecha',
+			bl: 'Abajo a la izquierda',
+			bc: 'Abajo al centro',
+			br: 'Abajo a la derecha'
+		}
+	},
+	unlock: {
+		checking: 'Revisando el archivo…',
+		notEncrypted: 'Este PDF no está protegido: no hay nada que desbloquear.',
+		restrictions: 'Este PDF se abre sin contraseña pero tiene restricciones (imprimir, copiar o editar). Se quitarán.',
+		needsPassword: 'Este PDF pide contraseña para abrirse. Escríbela para quitar la protección.',
+		password: 'Contraseña',
+		wrongPassword: 'Contraseña incorrecta',
+		invalid: 'No se pudo leer el archivo. Puede que esté dañado.',
+		note: 'Necesitas conocer la contraseña: Pidief no adivina contraseñas.'
+	},
+	protect: {
+		password: 'Contraseña para abrir',
+		confirm: 'Repite la contraseña',
+		mismatch: 'Las contraseñas no coinciden',
+		show: 'Mostrar contraseñas',
+		advanced: 'Permisos',
+		owner: 'Contraseña de propietario (opcional)',
+		ownerHelp: 'Sirve para cambiar los permisos. Si queda vacía, se usa la contraseña para abrir.',
+		print: 'Imprimir',
+		printFull: 'Permitido',
+		printLow: 'Solo en baja calidad',
+		printNone: 'No permitido',
+		modify: 'Permitir editar',
+		extract: 'Permitir copiar texto e imágenes',
+		already: 'Este PDF ya está protegido. Desbloquéalo primero para cambiar su contraseña.',
+		empty: 'Escribe una contraseña',
+		note: 'Cifrado AES-256. Guarda bien la contraseña: sin ella el archivo no se puede abrir.'
+	},
+	about: {
+		title: 'Acerca de Pidief',
+		intro: 'Pidief es un conjunto de herramientas PDF gratuitas que funcionan completamente en tu navegador.',
+		privacyTitle: 'Tus archivos se quedan en tu dispositivo',
+		privacy: 'No hay servidor: cada herramienta procesa tus archivos con código que corre en tu propio dispositivo. Nada se sube, se guarda ni se rastrea. Una vez cargado, Pidief también funciona sin conexión.',
+		installTitle: 'Instálalo',
+		install: 'Puedes instalar Pidief como app desde el menú del navegador (Chrome, Edge) y abrirlo como cualquier otro programa.',
+		installButton: 'Instalar Pidief',
+		limitsTitle: 'Límites',
+		limits: [
+			'PDF a Word conserva el texto, los títulos y las imágenes, pero no el diseño exacto ni las tablas. Los PDF escaneados no tienen texto (sin OCR).',
+			'La compresión optimiza las imágenes; los PDF que son casi todo texto pueden no achicarse.',
+			'Las firmas son imágenes, no firmas digitales con certificado.',
+			'Desbloquear necesita la contraseña cuando el PDF la pide para abrirse.',
+			'Los archivos muy grandes dependen de la memoria de tu dispositivo.'
+		],
+		browsersTitle: 'Navegadores',
+		browsers: 'Chrome, Edge y Firefox. Safari no es compatible.',
+		openSourceTitle: 'Código abierto',
+		openSource: 'Licencia MIT. Hecho con pdf-lib, pdf.js, qpdf y docx.',
+		version: (v) => `Versión ${v}`
+	}
+};
+
+export default es;

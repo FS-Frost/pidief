@@ -1,0 +1,306 @@
+// English UI text (source of the Dict type). Every key must exist in es.ts (TypeScript enforces the shape).
+
+const en = {
+	app: {
+		name: 'Pidief',
+		tagline: 'Free PDF tools that run in your browser. Your files never leave your device.'
+	},
+	nav: { tools: 'Tools', about: 'About', home: 'Home' },
+	common: {
+		close: 'Close',
+		cancel: 'Cancel',
+		ok: 'OK',
+		retry: 'Retry',
+		remove: 'Remove',
+		download: 'Download',
+		startOver: 'Start over',
+		processing: 'Processing…',
+		page: 'Page',
+		pages: (n: number) => (n === 1 ? '1 page' : `${n} pages`),
+		pageOf: (i: number, n: number) => `Page ${i} of ${n}`,
+		prev: 'Previous',
+		next: 'Next',
+		moveUp: 'Move up',
+		moveDown: 'Move down',
+		allPages: 'All pages',
+		pageRange: 'Pages',
+		rangeHint: 'e.g. 1-3, 5, 8-',
+		selectAll: 'Select all',
+		selectNone: 'Select none',
+		yes: 'Yes',
+		no: 'No',
+		show: 'Show',
+		hide: 'Hide',
+		error: 'Something went wrong'
+	},
+	lang: { label: 'Language', switchTo: 'Cambiar a español', short: 'ES' },
+	settings: {
+		themeLight: 'light',
+		themeDark: 'dark',
+		themeSystem: 'system',
+		themeToggle: (cur: string, next: string) => `Theme: ${cur} (switch to ${next})`
+	},
+	net: {
+		offline: 'You are offline',
+		offlineDetail: 'The tools keep working: everything runs on your device.',
+		online: 'Back online'
+	},
+	update: {
+		available: 'A new version of Pidief is available',
+		action: 'Update',
+		updating: 'Updating…',
+		updatingDetail: 'The page will reload.',
+		publishing: 'The new version is still being published',
+		publishingDetail: 'Try again in a minute.',
+		offline: 'Could not update: you are offline',
+		failed: (v: string) => `Could not load version ${v}`,
+		failedDetail: 'Reloading without the cache usually fixes it.',
+		force: 'Force reload',
+		done: (v: string) => `Pidief updated (${v})`,
+		publishedAgo: (s: string) => `Published ${s}`
+	},
+	time: { justNow: 'just now' },
+	home: {
+		title: 'Every PDF tool you need, in your browser',
+		subtitle: 'Merge, split, compress, convert, sign and protect PDFs. Nothing is uploaded: your files are processed on your own device, even offline.',
+		private: 'Private: files never leave your device',
+		offline: 'Works offline',
+		free: 'Free, no sign-up'
+	},
+	categories: { organize: 'Organize', optimize: 'Optimize', convert: 'Convert', edit: 'Edit', security: 'Security' },
+	tools: {
+		merge: { name: 'Merge PDF', desc: 'Combine several PDFs into one, in the order you want.', action: 'Merge PDFs' },
+		split: { name: 'Split PDF', desc: 'Split a PDF by ranges, into single pages, or extract the pages you pick.', action: 'Split PDF' },
+		rotate: { name: 'Rotate PDF', desc: 'Rotate all pages or only some of them.', action: 'Apply rotation' },
+		compress: { name: 'Compress PDF', desc: 'Make a PDF smaller by optimizing its images.', action: 'Compress PDF' },
+		pdfToWord: { name: 'PDF to Word', desc: 'Turn a PDF into an editable Word document (.docx).', action: 'Convert to Word' },
+		pdfToImages: { name: 'PDF to images', desc: 'Save each page as a PNG or JPG image.', action: 'Convert to images' },
+		imagesToPdf: { name: 'Images to PDF', desc: 'Turn JPG, PNG or WebP images into a PDF.', action: 'Create PDF' },
+		sign: { name: 'Sign PDF', desc: 'Draw, type or upload your signature and place it on the pages.', action: 'Sign PDF' },
+		watermark: { name: 'Watermark', desc: 'Stamp a text or an image over the pages.', action: 'Add watermark' },
+		unlock: { name: 'Unlock PDF', desc: 'Remove the password and restrictions from a PDF.', action: 'Unlock PDF' },
+		protect: { name: 'Protect PDF', desc: 'Add a password and choose what others may do with the PDF.', action: 'Protect PDF' }
+	},
+	drop: {
+		pdfs: 'Drop PDF files here',
+		pdf: 'Drop a PDF file here',
+		images: 'Drop images here',
+		or: 'or',
+		choosePdfs: 'Choose PDF files',
+		choosePdf: 'Choose a PDF file',
+		chooseImages: 'Choose images',
+		addMore: 'Add more files',
+		private: 'Your files are processed on this device and never uploaded.',
+		release: 'Release to add'
+	},
+	errors: {
+		notPdf: (name: string) => `${name} is not a PDF file`,
+		encrypted: (name: string) => `${name} is password-protected`,
+		encryptedDetail: 'Unlock it first, then use this tool.',
+		goUnlock: 'Unlock PDF',
+		invalid: (name: string) => `${name} could not be read. The file may be damaged.`,
+		image: (name: string) => `${name} is not a supported image (JPG, PNG or WebP)`,
+		tooBig: (name: string) => `${name} is very large: your browser may run out of memory`,
+		failed: 'The file could not be processed',
+		oneFile: 'This tool takes one PDF at a time: the first one was used.'
+	},
+	ranges: {
+		empty: 'Write at least one page or range',
+		syntax: (p: string) => `"${p}" is not a page or a range`,
+		outOfRange: (p: string, max: number) => `"${p}" is outside the document (1–${max})`,
+		reversed: (p: string) => `"${p}" goes backwards`
+	},
+	result: {
+		ready: 'Your file is ready',
+		readyMany: (n: number) => `${n} files are ready (in a .zip)`,
+		again: 'Download again',
+		edit: 'Change options'
+	},
+	files: {
+		merged: 'merged',
+		split: 'split',
+		page: 'page',
+		rotated: 'rotated',
+		compressed: 'compressed',
+		images: 'images',
+		signed: 'signed',
+		watermarked: 'watermarked',
+		unlocked: 'unlocked',
+		protected: 'protected',
+		fromImages: 'images'
+	},
+	merge: {
+		hint: 'Drag the files (or use the arrows) to set the order.',
+		pagesOf: (n: number) => `of ${n}`,
+		needTwo: 'Add at least two PDFs (or pick pages from one).'
+	},
+	split: {
+		mode: 'Mode',
+		ranges: 'Custom ranges',
+		rangesHelp: 'One PDF per range. Example: 1-3, 4-6, 7-',
+		each: 'Every page',
+		eachHelp: (n: number) => `${n} PDFs, one per page.`,
+		extract: 'Select pages',
+		extractHelp: 'Click the pages to keep. They go into one PDF, in order.',
+		selected: (n: number) => (n === 1 ? '1 page selected' : `${n} pages selected`),
+		noneSelected: 'Select at least one page'
+	},
+	rotate: {
+		left: 'Rotate left',
+		right: 'Rotate right',
+		allLeft: 'All left',
+		allRight: 'All right',
+		reset: 'Reset',
+		hint: 'Rotate every page with the buttons, or a single page with its own buttons.',
+		nothing: 'No page is rotated yet'
+	},
+	compress: {
+		level: 'Compression',
+		low: 'Light',
+		lowHelp: 'Best quality, smaller gain.',
+		medium: 'Recommended',
+		mediumHelp: 'Good quality and a good size.',
+		high: 'Strong',
+		highHelp: 'Smallest file. Pages become images: text can no longer be selected or searched.',
+		result: (before: string, after: string, pct: number) => `${before} → ${after} (−${pct}%)`,
+		unchanged: 'This PDF is already optimized: compressing did not make it smaller, so the original is kept.',
+		unchangedHint: 'Try "Strong" if the PDF is mostly scanned pages.',
+		images: (n: number, r: number) => `${r} of ${n} images optimized`,
+		progress: (i: number, n: number) => `Optimizing image ${i} of ${n}…`,
+		pageProgress: (i: number, n: number) => `Page ${i} of ${n}…`
+	},
+	toWord: {
+		note: 'Text, headings and images are kept; the exact layout and tables are not. Scanned PDFs have no text to extract (no OCR).',
+		noText: 'No text was found: this PDF looks scanned. The Word file only has its images.',
+		progress: (i: number, n: number) => `Reading page ${i} of ${n}…`
+	},
+	toImages: {
+		format: 'Format',
+		quality: 'JPG quality',
+		resolution: 'Resolution',
+		dpi: (n: number) => `${n} DPI`,
+		screen: 'screen',
+		standard: 'standard',
+		print: 'print',
+		progress: (i: number, n: number) => `Rendering page ${i} of ${n}…`
+	},
+	fromImages: {
+		hint: 'Drag the images (or use the arrows) to set the page order.',
+		pageSize: 'Page size',
+		a4: 'A4',
+		letter: 'Letter',
+		fit: 'Same as the image',
+		orientation: 'Orientation',
+		auto: 'Automatic',
+		portrait: 'Portrait',
+		landscape: 'Landscape',
+		margin: 'Margin',
+		none: 'None',
+		small: 'Small',
+		big: 'Big'
+	},
+	sign: {
+		create: 'Create signature',
+		change: 'Change signature',
+		title: 'Your signature',
+		draw: 'Draw',
+		type: 'Type',
+		upload: 'Upload image',
+		drawHint: 'Sign with the mouse, your finger or a pen.',
+		clear: 'Clear',
+		name: 'Your name',
+		uploadHint: 'A PNG with a transparent background looks best.',
+		use: 'Use this signature',
+		addHere: 'Add to this page',
+		placeHint: 'Drag the signature to move it, and its corner to resize it.',
+		placed: (n: number) => (n === 1 ? '1 signature placed' : `${n} signatures placed`),
+		nonePlaced: 'Place the signature on at least one page',
+		removeOne: 'Remove this signature',
+		visualNote: 'This is a visual signature (a picture), not a digital certificate signature.'
+	},
+	watermark: {
+		kind: 'Type',
+		text: 'Text',
+		image: 'Image',
+		textValue: 'Text',
+		defaultText: 'CONFIDENTIAL',
+		size: 'Size',
+		color: 'Color',
+		bold: 'Bold',
+		chooseImage: 'Choose image',
+		imageSize: 'Size',
+		opacity: 'Opacity',
+		angle: 'Angle',
+		position: 'Position',
+		tile: 'Tile over the page',
+		pages: 'Pages',
+		preview: 'Preview (first page)',
+		lost: (chars: string) => `These characters cannot be drawn with the standard font and were replaced by "?": ${chars}`,
+		needImage: 'Choose an image for the watermark',
+		needText: 'Write the watermark text',
+		positions: {
+			tl: 'Top left',
+			tc: 'Top center',
+			tr: 'Top right',
+			ml: 'Middle left',
+			mc: 'Center',
+			mr: 'Middle right',
+			bl: 'Bottom left',
+			bc: 'Bottom center',
+			br: 'Bottom right'
+		}
+	},
+	unlock: {
+		checking: 'Checking the file…',
+		notEncrypted: 'This PDF is not protected: there is nothing to unlock.',
+		restrictions: 'This PDF opens without a password but has restrictions (printing, copying or editing). They will be removed.',
+		needsPassword: 'This PDF needs a password to open. Type it to remove the protection.',
+		password: 'Password',
+		wrongPassword: 'Wrong password',
+		invalid: 'The file could not be read. It may be damaged.',
+		note: 'You need to know the password: Pidief does not guess passwords.'
+	},
+	protect: {
+		password: 'Password to open',
+		confirm: 'Repeat the password',
+		mismatch: 'The passwords do not match',
+		show: 'Show passwords',
+		advanced: 'Permissions',
+		owner: 'Owner password (optional)',
+		ownerHelp: 'Needed to change the permissions. If empty, the open password is used.',
+		print: 'Printing',
+		printFull: 'Allowed',
+		printLow: 'Low quality only',
+		printNone: 'Not allowed',
+		modify: 'Allow editing',
+		extract: 'Allow copying text and images',
+		already: 'This PDF is already protected. Unlock it first to change its password.',
+		empty: 'Write a password',
+		note: 'AES-256 encryption. Keep the password safe: without it the file cannot be opened.'
+	},
+	about: {
+		title: 'About Pidief',
+		intro: 'Pidief is a set of free PDF tools that run entirely in your web browser.',
+		privacyTitle: 'Your files stay on your device',
+		privacy: 'There is no server: every tool processes your files with code that runs on your own device. Nothing is uploaded, stored or tracked. Once loaded, Pidief also works offline.',
+		installTitle: 'Install it',
+		install: 'You can install Pidief as an app from your browser menu (Chrome, Edge) to open it like any other program.',
+		installButton: 'Install Pidief',
+		limitsTitle: 'Limits',
+		limits: [
+			'PDF to Word keeps text, headings and images, but not the exact layout or tables. Scanned PDFs have no text (no OCR).',
+			'Compression optimizes images; PDFs that are mostly text may not get smaller.',
+			'Signatures are pictures, not digital certificate signatures.',
+			'Unlocking needs the password when the PDF asks for one to open.',
+			'Very large files depend on your device memory.'
+		],
+		browsersTitle: 'Browsers',
+		browsers: 'Chrome, Edge and Firefox. Safari is not supported.',
+		openSourceTitle: 'Open source',
+		openSource: 'MIT license. Built with pdf-lib, pdf.js, qpdf and docx.',
+		version: (v: string) => `Version ${v}`
+	}
+};
+
+export type Dict = typeof en;
+export default en;

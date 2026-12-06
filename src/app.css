@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+/* Dark variant follows the concrete data-theme set by app.html / theme.svelte.ts (never "system"). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Design tokens. Components use these utilities (bg-surface, text-muted…), never raw colors,
+   except white text on colored fills and PDF pages, which are always white. */
+@theme inline {
+	--color-bg: var(--c-bg);
+	--color-surface: var(--c-surface);
+	--color-surface-2: var(--c-surface-2);
+	--color-line: var(--c-line);
+	--color-fg: var(--c-fg);
+	--color-muted: var(--c-muted);
+	--color-faint: var(--c-faint);
+	--color-accent: var(--c-accent);
+	--color-accent-soft: var(--c-accent-soft);
+	--color-ok: var(--c-ok);
+	--color-bad: var(--c-bad);
+	--color-warn: var(--c-warn);
+	--color-info: var(--c-info);
+	--color-organize: var(--c-organize);
+	--color-optimize: var(--c-optimize);
+	--color-convert: var(--c-convert);
+	--color-edit: var(--c-edit);
+	--color-security: var(--c-security);
+	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+:root {
+	color-scheme: light;
+	--c-bg: #f5f5f7;
+	--c-surface: #ffffff;
+	--c-surface-2: #eeeef2;
+	--c-line: #dcdce3;
+	--c-fg: #1d1d24;
+	--c-muted: #575766;
+	--c-faint: #8a8a99;
+	--c-accent: #d6334a;
+	--c-accent-soft: #fde6ea;
+	--c-ok: #1d8f5f;
+	--c-bad: #c9343f;
+	--c-warn: #9a6a00;
+	--c-info: #2b6cb8;
+	--c-organize: #2f6fde;
+	--c-optimize: #1b8a4b;
+	--c-convert: #d9480f;
+	--c-edit: #7b3fd0;
+	--c-security: #b02a5b;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--c-bg: #141418;
+	--c-surface: #1d1d23;
+	--c-surface-2: #282830;
+	--c-line: #36363f;
+	--c-fg: #e8e8ec;
+	--c-muted: #a8a8b5;
+	--c-faint: #757582;
+	--c-accent: #ff6b7f;
+	--c-accent-soft: #4a2028;
+	--c-ok: #4fbf8b;
+	--c-bad: #f0656e;
+	--c-warn: #e6b450;
+	--c-info: #6aa6e8;
+	--c-organize: #6c9cf0;
+	--c-optimize: #4cbf7c;
+	--c-convert: #f08c4a;
+	--c-edit: #a98af0;
+	--c-security: #ec6f9b;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+/* Tool pages change height while files are added: keep the scrollbar's room so nothing shifts sideways. */
+html {
+	scrollbar-gutter: stable;
+}
+
+body {
+	background: var(--c-bg);
+	color: var(--c-fg);
+	font-family: var(--font-sans);
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Shared small controls. */
+@layer components {
+	.btn {
+		@apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-fg transition-colors select-none hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-50;
+	}
+	.btn-primary {
+		@apply border-transparent bg-accent text-white hover:bg-accent/90;
+	}
+	.btn-lg {
+		@apply rounded-lg px-5 py-2.5 text-base font-medium;
+	}
+	.btn-ghost {
+		@apply border-transparent bg-transparent hover:bg-surface-2;
+	}
+	.btn-danger {
+		@apply border-transparent bg-bad text-white hover:bg-bad/90;
+	}
+	.tb {
+		@apply inline-flex h-8 min-w-8 items-center justify-center rounded px-1.5 text-sm text-fg select-none hover:bg-surface-2 disabled:opacity-40 aria-pressed:bg-accent-soft aria-pressed:text-accent;
+	}
+	.input {
+		@apply rounded-md border border-line bg-surface px-2.5 py-1.5 text-sm text-fg outline-none focus:border-accent aria-invalid:border-bad;
+	}
+	.select {
+		@apply h-8 rounded border border-line bg-surface px-1.5 text-sm text-fg outline-none focus:border-accent;
+	}
+	.card {
+		@apply rounded-xl border border-line bg-surface;
+	}
+	.label {
+		@apply mb-1 block text-sm font-medium text-fg;
+	}
+	.help {
+		@apply text-xs text-muted;
+	}
+	.seg {
+		@apply inline-flex flex-wrap gap-1 rounded-lg border border-line bg-surface-2 p-1;
+	}
+	.seg > button {
+		@apply rounded-md px-3 py-1 text-sm text-muted hover:text-fg aria-pressed:bg-surface aria-pressed:text-fg aria-pressed:shadow-sm;
+	}
+}
+
+/* Themed checkboxes and radios: native ones render differently per browser/OS. */
+@layer base {
+	input[type='checkbox'],
+	input[type='radio'] {
+		appearance: none;
+		display: inline-grid;
+		place-content: center;
+		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
+		margin: 0;
+		border: 1.5px solid var(--c-muted);
+		border-radius: 4px;
+		background: var(--c-surface);
+		cursor: pointer;
+		transition:
+			background-color 0.12s,
+			border-color 0.12s;
+	}
+	input[type='radio'] {
+		border-radius: 50%;
+	}
+	input[type='checkbox']:hover:not(:disabled),
+	input[type='radio']:hover:not(:disabled) {
+		border-color: var(--c-accent);
+	}
+	input[type='checkbox']::before {
+		content: '';
+		width: 0.625rem;
+		height: 0.625rem;
+		background: #fff;
+		clip-path: polygon(14% 44%, 0 59%, 40% 96%, 100% 22%, 86% 8%, 39% 66%);
+		transform: scale(0);
+		transition: transform 0.1s;
+	}
+	input[type='radio']::before {
+		content: '';
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+		background: #fff;
+		transform: scale(0);
+		transition: transform 0.1s;
+	}
+	input[type='checkbox']:checked,
+	input[type='radio']:checked {
+		border-color: var(--c-accent);
+		background: var(--c-accent);
+	}
+	input[type='checkbox']:checked::before,
+	input[type='radio']:checked::before {
+		transform: scale(1);
+	}
+	input[type='checkbox']:disabled,
+	input[type='radio']:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+	input[type='range'] {
+		accent-color: var(--c-accent);
+	}
+}
+
+:focus-visible {
+	outline: 2px solid var(--c-accent);
+	outline-offset: 1px;
+}
