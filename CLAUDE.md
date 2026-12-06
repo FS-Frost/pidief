@@ -2,7 +2,7 @@
 
 Pidief: a set of PDF tools (merge, split, compress, PDF → Word, PDF → images, images → PDF, sign, watermark, rotate, unlock, protect) as an offline-first **static PWA on GitHub Pages**. Everything runs in the browser; files never leave the device. No backend, no accounts. UI in Spanish and English.
 
-Status: all 11 tools implemented (2026-12-06), checked in headless Edge on the prod build (29/29 e2e checks, offline included). Not deployed yet.
+Status: all 11 tools implemented (2026-12-06), checked in headless Edge on the prod build (29/29 e2e checks, offline included). Deployed 2026-12-06: https://fs-frost.github.io/pidief/ (repo FS-Frost/pidief, Pages from `gh-pages`); the same e2e passes on the live site.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Status: all 11 tools implemented (2026-12-06), checked in headless Edge on the p
 - The worker must not use `/// <reference lib="webworker" />` (conflicts with the DOM lib in svelte-check): it types `self` by hand.
 - FlateDecode is zlib, not raw deflate (`zlibSync`/`unzlibSync`); `compress.ts` falls back to raw inflate for broken writers.
 - `docx` deduplicates identical pictures into one media file; count `<w:drawing` to count pictures.
-- Headless checks: keep the tab in front (`Page.bringToFront` on every navigation) or timers are throttled and pdf.js work looks hung. Headless Edge ignores `Browser.setDownloadBehavior` for blob downloads here: the e2e script intercepts `HTMLAnchorElement.click` to read the blob.
+- Headless checks: keep the tab in front (`Page.bringToFront` on every navigation) or timers are throttled and pdf.js work looks hung. Headless Edge ignores `Browser.setDownloadBehavior` for blob downloads here: the e2e script intercepts `HTMLAnchorElement.click` to read the blob. CDP `Runtime.evaluate` with `returnByValue` cannot always serialize DOM nodes: wait conditions must return booleans (`!!document.querySelector(…)`), or the wait silently times out.
 - Git Bash heredocs eat backslashes (also `\b` → a literal backspace): write scripts with the Write tool.
 - Not done (same as mai-docs): pdf.js CJK cmaps, standard font data and JPX/JBIG2 wasm decoders are not bundled (non-embedded fonts render with system fallbacks; JPX/JBIG2 images may not render in thumbnails, images or Word).
 
