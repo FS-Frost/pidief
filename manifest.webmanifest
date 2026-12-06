@@ -1,0 +1,23 @@
+{
+	"name": "Pidief",
+	"short_name": "Pidief",
+	"description": "Free PDF tools that run in your browser. Your files never leave your device.",
+	"start_url": ".",
+	"scope": ".",
+	"display": "standalone",
+	"background_color": "#f5f5f7",
+	"theme_color": "#d6334a",
+	"lang": "en",
+	"icons": [
+		{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+		{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+		{ "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	],
+	"shortcuts": [
+		{ "name": "Merge PDF / Unir PDF", "short_name": "Merge", "url": "merge", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+		{ "name": "Compress PDF / Comprimir PDF", "short_name": "Compress", "url": "compress", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+		{ "name": "Sign PDF / Firmar PDF", "short_name": "Sign", "url": "sign", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+	]
+}

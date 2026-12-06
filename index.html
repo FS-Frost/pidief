@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#ffffff" />
+		<script>
+			// Before paint: concrete theme (light/dark) and UI language. See lib/client/theme.svelte.ts and lib/i18n.
+			(function () {
+				var root = document.documentElement;
+				try {
+					var t = localStorage.getItem('pidief.theme');
+					var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+					root.dataset.theme = dark ? 'dark' : 'light';
+				} catch (e) {
+					root.dataset.theme = 'light';
+				}
+				try {
+					var l = localStorage.getItem('pidief.lang');
+					if (l !== 'es' && l !== 'en') {
+						var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+						l = 'en';
+						for (var i = 0; i < langs.length; i++) if (/^es\b/i.test(langs[i])) l = 'es';
+					}
+					root.lang = l;
+				} catch (e) {}
+			})();
+			// The browser may offer install before the app boots: keep the event (lib/client/install.svelte.ts).
+			addEventListener('beforeinstallprompt', function (e) {
+				e.preventDefault();
+				window.__pidiefInstall = e;
+			});
+		</script>
+		<link rel="icon" href="/pidief/favicon.svg" />
+		<link rel="apple-touch-icon" href="/pidief/apple-touch-icon.png" />
+		<link rel="manifest" href="/pidief/manifest.webmanifest" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Pidief" />
+		<link href="/pidief/_app/immutable/entry/start.CFQofv37.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/B170L63e.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/j01_HJqM.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/DDLQnM72.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/BfObxM3J.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/Cto2R22g.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/rGfgLvLp.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/entry/app.BpRpkwJs.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/oh2cRiep.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/nodes/0.CddfNIAR.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/Yqa6HwfJ.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/BNY0uRfA.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/BmPJUreJ.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/SiGNoFmv.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/CWeYhxVB.js" rel="modulepreload">
+		<link href="/pidief/_app/immutable/chunks/DCrDYWSa.js" rel="modulepreload">
+		
+		<link href="/pidief/_app/immutable/assets/0.JiKB2spY.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_bd8ibv = {
+						base: "/pidief",
+						version: "3f6a79b",
+						assets: "/pidief"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/pidief/_app/immutable/entry/start.CFQofv37.js").then(async (kit) => {
+						kit.init(__sveltekit_bd8ibv);
+						const app = await import("/pidief/_app/immutable/entry/app.BpRpkwJs.js");
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

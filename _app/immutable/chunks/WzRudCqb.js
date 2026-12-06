@@ -1,0 +1,1 @@
+import{t as e}from"./DDLQnM72.js";import{r as t}from"./BmPJUreJ.js";function n(n,r){return e(t(n),r)}export{n as t};
